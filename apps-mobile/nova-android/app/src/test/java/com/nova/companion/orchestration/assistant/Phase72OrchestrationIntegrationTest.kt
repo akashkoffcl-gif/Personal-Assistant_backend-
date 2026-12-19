@@ -6,6 +6,7 @@ import com.nova.companion.memory.PersonalMemoryEngine
 import com.nova.companion.memory.PersonalMemoryEntry
 import com.nova.companion.task.orchestration.PersonalTask
 import com.nova.companion.task.orchestration.PersonalTaskOrchestrator
+import com.nova.companion.task.orchestration.TaskCategory
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -30,6 +31,7 @@ class Phase72OrchestrationIntegrationTest {
             PersonalTask(
                 id = "t1",
                 title = "Review Phase 72 PR",
+                category = TaskCategory.WORK,
                 associatedContact = "Harish",
                 priorityRank = 1
             )

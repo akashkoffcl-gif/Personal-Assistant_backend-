@@ -1,22 +1,39 @@
 package com.nova.companion.ui.theme
 
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
-val DarkPurpleBg = Color(0xFF0F0A1C)
-val CardSurface = Color(0xFF1E1736)
-val PurplePrimary = Color(0xFF8B5CF6)
-val PurpleAccent = Color(0xFFA78BFA)
-val TextPrimary = Color(0xFFF3F4F6)
-val TextMuted = Color(0xFF9CA3AF)
+// Legacy aliases preserved for backward compatibility
+val DarkPurpleBg = NovaColors.Background
+val CardSurface = NovaColors.Surface
+val PurplePrimary = NovaColors.AccentPrimary
+val PurpleAccent = NovaColors.AccentSecondary
+val TextPrimary = NovaColors.TextPrimary
+val TextMuted = NovaColors.TextMuted
 
 val NovaDarkColorScheme = darkColorScheme(
-    primary = PurplePrimary,
-    secondary = PurpleAccent,
-    background = DarkPurpleBg,
-    surface = CardSurface,
+    primary = NovaColors.AccentPrimary,
+    secondary = NovaColors.AccentSecondary,
+    tertiary = NovaColors.Success,
+    background = NovaColors.Background,
+    surface = NovaColors.Surface,
+    surfaceVariant = NovaColors.SurfaceElevated,
+    outline = NovaColors.BorderSubtle,
+    error = NovaColors.Error,
     onPrimary = Color.White,
-    onBackground = TextPrimary,
-    onSurface = TextPrimary
+    onSecondary = NovaColors.Void,
+    onBackground = NovaColors.TextPrimary,
+    onSurface = NovaColors.TextPrimary,
+    onSurfaceVariant = NovaColors.TextSecondary
 )
 
+@Composable
+fun NovaTheme(content: @Composable () -> Unit) {
+    MaterialTheme(
+        colorScheme = NovaDarkColorScheme,
+        typography = NovaTypography,
+        content = content
+    )
+}
